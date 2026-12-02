@@ -1,4 +1,12 @@
-import { Routes, RouteProps } from 'react-router-dom'
+import { useEffect } from 'react'
+import {
+  Routes,
+  RouteProps,
+  createRoutesFromChildren,
+  matchRoutes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom'
 import * as Sentry from '@sentry/react'
 
 /** Sentry will be active only in the production
@@ -6,22 +14,31 @@ import * as Sentry from '@sentry/react'
  */
 
 function initSentry() {
-  if (process.env.NODE_ENV === 'production') {
+  if (import.meta.env.PROD) {
     Sentry.init({
-      dsn: process.env.SENTRY_KEY,
+      dsn: import.meta.env.VITE_SENTRY_KEY,
       integrations: [
-        // Sentry.reactRouterV6BrowserTracingIntegration({}), // TODO: fix
+        Sentry.reactRouterV7BrowserTracingIntegration({
+          useEffect,
+          useLocation,
+          useNavigationType,
+          createRoutesFromChildren,
+          matchRoutes,
+        }),
       ],
       tracesSampleRate: 1.0,
     })
   }
 }
 
+// Sentry.init must run before Routes is wrapped, otherwise
+// withSentryReactRouterV7Routing returns the plain Routes.
+initSentry()
+
 type RouteElementProps = Omit<RouteProps, 'component' | ' render'>
 
-const SentryRoutes: React.FC<RouteElementProps> =
-  process.env.NODE_ENV === 'production'
-    ? Sentry.withSentryReactRouterV6Routing(Routes)
-    : Routes
+const SentryRoutes: React.FC<RouteElementProps> = import.meta.env.PROD
+  ? Sentry.withSentryReactRouterV7Routing(Routes)
+  : Routes
 
-export { SentryRoutes, initSentry }
+export { SentryRoutes }
