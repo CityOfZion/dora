@@ -77,7 +77,9 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "gh-pages": "6.3.0",
+    "husky": "^9.1.7",
     "jsdom": "^27.4.0",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.7.4",
     "react-error-overlay": "6.1.0",
     "redux-logger": "^3.0.6",
@@ -98,6 +100,7 @@
     "lint": "eslint --max-warnings=0 ./src --ext .ts,.tsx",
     "ci-lint": "eslint --max-warnings=0 ./src --ext .ts,.tsx",
     "format": "prettier --write ./src",
+    "prepare": "husky",
     "deploy": "aws s3 sync ./dist s3://neoscan/prod --acl public-read",
     "deploy:develop": "aws s3 sync ./dist s3://neoscan/dev --acl public-read",
     "deploy:stage": "aws s3 sync ./dist s3://neoscan/stage --acl public-read"
