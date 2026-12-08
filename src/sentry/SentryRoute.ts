@@ -17,6 +17,8 @@ function initSentry() {
   if (import.meta.env.PROD) {
     Sentry.init({
       dsn: import.meta.env.VITE_SENTRY_KEY,
+      environment: import.meta.env.VITE_SENTRY_ENVIRONMENT ?? 'production',
+      release: import.meta.env.VITE_LAST_COMMIT || undefined,
       integrations: [
         Sentry.reactRouterV7BrowserTracingIntegration({
           useEffect,
@@ -26,7 +28,7 @@ function initSentry() {
           matchRoutes,
         }),
       ],
-      tracesSampleRate: 1.0,
+      tracesSampleRate: 0.1,
     })
   }
 }
