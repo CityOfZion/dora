@@ -47,4 +47,8 @@ VITE_LAST_COMMIT=''
 VITE_API_HOST='https://dora.coz.io'
 VITE_API_BASE_PATH='/api/v2/neo3'
 VITE_MONITOR_HOST='wss://dora.coz.io'
+# Sentry DSN, only used by production builds
+VITE_SENTRY_KEY=''
+# Sentry environment tag (develop, stage or production), defaults to production
+VITE_SENTRY_ENVIRONMENT=''
 ```

@@ -46,6 +46,9 @@ jobs:
             name: fetch git commit hash
             command: echo VITE_LAST_COMMIT=$(git log --pretty=format:%h -n 1 --abbrev=7) > .env
         - run:
+            name: set Sentry environment
+            command: echo VITE_SENTRY_ENVIRONMENT=develop >> .env
+        - run:
             name: build
             command: npm run build
         - run:
@@ -76,6 +79,9 @@ jobs:
           name: fetch git commit hash
           command: echo VITE_LAST_COMMIT=$(git log --pretty=format:%h -n 1 --abbrev=7) > .env
       - run:
+          name: set Sentry environment
+          command: echo VITE_SENTRY_ENVIRONMENT=stage >> .env
+      - run:
           name: build
           command: npm run build
       - run:
@@ -105,6 +111,9 @@ jobs:
       - run:
           name: fetch git commit hash
           command: echo VITE_LAST_COMMIT=$(git log --pretty=format:%h -n 1 --abbrev=7) > .env
+      - run:
+          name: set Sentry environment
+          command: echo VITE_SENTRY_ENVIRONMENT=production >> .env
       - run:
           name: build
           command: npm run build
